@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day Futures Trader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .dark-gradient {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .streaming-modern {
+            background: linear-gradient(45deg, #1e1e2e, #2d2d44);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .streaming-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .pulse-dot {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; box-shadow: 0 0 10px #ef4444; }
+            50% { opacity: 0.7; box-shadow: 0 0 20px #ef4444; }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .ticker-container {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .ticker-content {
+            animation: scroll-ticker 60s linear infinite;
+        }
+        
+        @keyframes scroll-ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .ticker-item {
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Stock Market Ticker -->
+    <div class="fixed w-full top-0 z-50 bg-black/90 backdrop-blur-lg border-b border-white/10 overflow-hidden">
+        <div class="ticker-container h-12 flex items-center">
+            <div class="ticker-content flex items-center space-x-8 animate-scroll">
+                <div class="ticker-item flex items-center space-x-2 whitespace-nowrap">
+                    <span class="font-semibold text-blue-400">SPY</span>
+                    <span class="text-white">$428.50</span>
+                    <span class="text-green-400 text-sm">+2.15 (+0.50%)</span>
+                </div>
+                <div class="ticker-item flex items-center space-x-2 whitespace-nowrap">
+                    <span class="font-semibold text-purple-400">QQQ</span>
+                    <span class="text-white">$367.82</span>
+                    <span class="text-green-400 text-sm">+4.23 (+1.16%)</span>
+                </div>
+                <div class="ticker-item flex items-center space-x-2 whitespace-nowrap">
+                    <span class="font-semibold text-yellow-400">GLD</span>
+                    <span class="text-white">$185.67</span>
+                    <span class="text-red-400 text-sm">-1.45 (-0.77%)</span>
+                </div>
+                <div class="ticker-item flex items-center space-x-2 whitespace-nowrap">
+                    <span class="font-semibold text-green-400">AAPL</span>
+                    <span class="text-white">$189.25</span>
+                    <span class="text-green-400 text-sm">+3.12 (+1.68%)</span>
+                </div>
+                <div class="ticker-item flex items-center space-x-2 whitespace-nowrap">
+                    <span class="font-semibold text-red-400">TSLA</span>
+                    <span class="text-white">$248.73</span>
+                    <span class="text-red-400 text-sm">-5.27 (-2.08%)</span>
+                </div>
+                <div class="ticker-item flex items-center space-x-2 whitespace-nowrap">
+                    <span class="font-semibold text-blue-400">MSFT</span>
+                    <span class="text-white">$378.91</span>
+                    <span class="text-green-400 text-sm">+2.84 (+0.76%)</span>
+                </div>
+                <div class="ticker-item flex items-center space-x-2 whitespace-nowrap">
+                    <span class="font-semibold text-indigo-400">NVDA</span>
+                    <span class="text-white">$875.42</span>
+                    <span class="text-green-400 text-sm">+12.58 (+1.46%)</span>
+                </div>
+                <div class="ticker-item flex items-center space-x-2 whitespace-nowrap">
+                    <span class="font-semibold text-orange-400">BTC</span>
+                    <span class="text-white">$43,256</span>
+                    <span class="text-green-400 text-sm">+1,234 (+2.94%)</span>
+                </div>
+                <div class="ticker-item flex items-center space-x-2 whitespace-nowrap">
+                    <span class="font-semibold text-cyan-400">ETH</span>
+                    <span class="text-white">$2,587</span>
+                    <span class="text-red-400 text-sm">-45 (-1.71%)</span>
+                </div>
+                <div class="ticker-item flex items-center space-x-2 whitespace-nowrap">
+                    <span class="font-semibold text-pink-400">AMZN</span>
+                    <span class="text-white">$152.38</span>
+                    <span class="text-green-400 text-sm">+1.92 (+1.28%)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Header -->
+    <header class="fixed w-full top-12 z-40 glass-card">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <img src="https://i.postimg.cc/zyB56vss/DFT-Logo.png" alt="Day Futures Trader Logo" class="w-12 h-12 neon-glow object-contain" onerror="this.src=''; this.alt='Logo failed to load'; this.style.display='none';">
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gradient">Day Futures Trader</h1>
+                        <p class="text-xs text-gray-400">Professional Trading Platform</p>
+                    </div>
+                </div>
+                <button id="spanishBtn" class="glass-card hover:bg-white/10 text-white px-6 py-3 rounded-xl font-medium transition-all duration-300 flex items-center space-x-2 hover-lift">
+                    <img src="https://flagcdn.com/w40/do.png" alt="Dominican Republic Flag" class="w-6 h-4 object-cover rounded-sm" onerror="this.src=''; this.innerHTML='🇩🇴'; this.style.display='inline';">
+                    <span>Español</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- English Version -->
+    <div id="englishVersion">
+        <!-- Modern Hero Section -->
+        <section class="dark-gradient min-h-screen flex items-center pt-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-4xl mx-auto">
+                    <div class="floating mb-8">
+                        <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto neon-glow">
+                            <span class="text-white font-bold text-4xl">📊</span>
+                        </div>
+                    </div>
+                    <h2 class="text-6xl font-bold mb-6 text-gradient leading-tight">
+                        Master Day Trading
+                        <br>
+                        <span class="text-white">with Live Intelligence</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-12 leading-relaxed">
+                        Real-time market analysis, expert coaching, and premium financial insights
+                        <br>
+                        all powered by cutting-edge technology
+                    </p>
+                    <div class="flex justify-center space-x-6 mb-12">
+                        <div class="glass-card px-6 py-3 rounded-full flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full pulse-dot"></div>
+                            <span class="font-semibold">LIVE STREAMING</span>
+                        </div>
+                        <div class="glass-card px-6 py-3 rounded-full flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-green-500 rounded-full pulse-dot"></div>
+                            <span class="font-semibold">REAL-TIME DATA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modern News Channels Grid -->
+        <section class="py-20 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-bold mb-4 text-gradient">Live Financial Intelligence</h3>
+                    <p class="text-gray-400 text-lg">Premium news channels delivering market-moving information</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+                    <!-- CNBC Modern Card -->
+                    <div class="glass-card rounded-2xl overflow-hidden hover-lift">
+                        <div class="streaming-modern h-56 flex items-center justify-center relative">
+                            <div class="text-center z-10">
+                                <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4 neon-glow">
+                                    <span class="text-white font-bold text-2xl">C</span>
+                                </div>
+                                <div class="glass-card px-4 py-2 rounded-full text-sm font-semibold mb-3 flex items-center justify-center space-x-2">
+                                    <div class="w-2 h-2 bg-red-500 rounded-full pulse-dot"></div>
+                                    <span>LIVE</span>
+                                </div>
+                                <div class="glass-card px-4 py-2 rounded-full text-xs">
+                                    <span class="text-yellow-400">🔥 Market Alert: Tech Stocks Surge</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-bold text-xl mb-2">CNBC</h4>
+                            <p class="text-gray-400 text-sm mb-4">Breaking financial news and market analysis</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-green-400 font-semibold">2.1K viewers</span>
+                                <div class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FOX Business Modern Card -->
+                    <div class="glass-card rounded-2xl overflow-hidden hover-lift">
+                        <div class="streaming-modern h-56 flex items-center justify-center relative">
+                            <div class="text-center z-10">
+                                <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 neon-glow">
+                                    <span class="text-white font-bold text-2xl">F</span>
+                                </div>
+                                <div class="glass-card px-4 py-2 rounded-full text-sm font-semibold mb-3 flex items-center justify-center space-x-2">
+                                    <div class="w-2 h-2 bg-red-500 rounded-full pulse-dot"></div>
+                                    <span>LIVE</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-bold text-xl mb-2">FOX Business</h4>
+                            <p class="text-gray-400 text-sm mb-4">Business news and market updates</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-green-400 font-semibold">1.8K viewers</span>
+                                <div class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bloomberg TV Modern Card -->
+                    <div class="glass-card rounded-2xl overflow-hidden hover-lift">
+                        <div class="streaming-modern h-56 flex items-center justify-center relative">
+                            <div class="text-center z-10">
+                                <div class="w-16 h-16 bg-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 neon-glow">
+                                    <span class="text-white font-bold text-2xl">B</span>
+                                </div>
+                                <div class="glass-card px-4 py-2 rounded-full text-sm font-semibold mb-3 flex items-center justify-center space-x-2">
+                                    <div class="w-2 h-2 bg-red-500 rounded-full pulse-dot"></div>
+                                    <span>LIVE</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-bold text-xl mb-2">Bloomberg TV</h4>
+                            <p class="text-gray-400 text-sm mb-4">Global financial markets coverage</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-green-400 font-semibold">3.2K viewers</span>
+                                <div class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yahoo Finance Modern Card -->
+                    <div class="glass-card rounded-2xl overflow-hidden hover-lift">
+                        <div class="streaming-modern h-56 flex items-center justify-center relative">
+                            <div class="text-center z-10">
+                                <div class="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 neon-glow">
+                                    <span class="text-white font-bold text-2xl">Y</span>
+                                </div>
+                                <div class="glass-card px-4 py-2 rounded-full text-sm font-semibold mb-3 flex items-center justify-center space-x-2">
+                                    <div class="w-2 h-2 bg-red-500 rounded-full pulse-dot"></div>
+                                    <span>LIVE</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-bold text-xl mb-2">Yahoo Finance</h4>
+                            <p class="text-gray-400 text-sm mb-4">Market data and financial insights</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-green-400 font-semibold">1.5K viewers</span>
+                                <div class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modern Trading Coaching -->
+        <section class="py-20 dark-gradient">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-bold mb-4 text-gradient">Elite Trading Coaching</h3>
+                    <p class="text-gray-400 text-lg">Learn from industry professionals in real-time</p>
+                </div>
+                
+                <div class="max-w-6xl mx-auto">
+                    <div class="glass-card rounded-3xl overflow-hidden neon-glow">
+                        <div class="streaming-modern h-96 flex items-center justify-center relative">
+                            <div class="text-center z-10">
+                                <div class="w-32 h-32 bg-gradient-to-r from-green-500 to-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-6 neon-glow floating">
+                                    <span class="text-white font-bold text-5xl">🎯</span>
+                                </div>
+                                <div class="glass-card px-8 py-4 rounded-full text-xl font-bold mb-6 flex items-center justify-center space-x-3">
+                                    <div class="w-4 h-4 bg-red-500 rounded-full pulse-dot"></div>
+                                    <span>LIVE COACHING SESSION</span>
+                                </div>
+                                <h4 class="text-3xl font-bold mb-4 text-gradient">Expert Day Trading Masterclass</h4>
+                                <p class="text-gray-300 text-lg mb-8">Real-time market analysis with professional strategies</p>
+                                <div class="flex justify-center space-x-6">
+                                    <div class="glass-card px-4 py-2 rounded-full text-sm flex items-center space-x-2">
+                                        <span>📊</span>
+                                        <span>Live Charts</span>
+                                    </div>
+                                    <div class="glass-card px-4 py-2 rounded-full text-sm flex items-center space-x-2">
+                                        <span>💡</span>
+                                        <span>Expert Tips</span>
+                                    </div>
+                                    <div class="glass-card px-4 py-2 rounded-full text-sm flex items-center space-x-2">
+                                        <span>🎓</span>
+                                        <span>Learn & Earn</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-8 bg-gradient-to-r from-blue-900/20 to-purple-900/20">
+                            <div class="flex justify-between items-center mb-8">
+                                <div>
+                                    <h4 class="font-bold text-2xl mb-2">Today's Focus: Futures Market Opportunities</h4>
+                                    <p class="text-gray-400 text-lg">Join our expert trader for live market analysis and strategy development</p>
+                                    <div class="flex items-center space-x-4 mt-4">
+                                        <div class="glass-card px-4 py-2 rounded-full">
+                                            <span class="text-green-400 font-bold text-xl">$20</span>
+                                            <span class="text-gray-300 text-sm ml-1">per session</span>
+                                        </div>
+                                        <div class="glass-card px-4 py-2 rounded-full">
+                                            <span class="text-blue-400 font-semibold">⏰ 11:30 AM - 12:30 PM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-4xl font-bold text-green-400">4.7K</div>
+                                    <div class="text-gray-400">watching now</div>
+                                    <div class="flex items-center justify-end mt-2 space-x-2">
+                                        <div class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></div>
+                                        <span class="text-sm text-green-400">Active</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Booking Section -->
+                            <div class="border-t border-white/10 pt-8">
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                    <!-- Calendar -->
+                                    <div>
+                                        <h5 class="font-bold text-xl mb-4 text-gradient">Book Your Session</h5>
+                                        <div class="glass-card p-6 rounded-xl">
+                                            <div class="mb-4">
+                                                <h6 class="font-semibold mb-3">Select Date</h6>
+                                                <div class="grid grid-cols-7 gap-2 text-center text-sm">
+                                                    <div class="text-gray-400 font-semibold py-2">Sun</div>
+                                                    <div class="text-gray-400 font-semibold py-2">Mon</div>
+                                                    <div class="text-gray-400 font-semibold py-2">Tue</div>
+                                                    <div class="text-gray-400 font-semibold py-2">Wed</div>
+                                                    <div class="text-gray-400 font-semibold py-2">Thu</div>
+                                                    <div class="text-gray-400 font-semibold py-2">Fri</div>
+                                                    <div class="text-gray-400 font-semibold py-2">Sat</div>
+                                                    
+                                                    <div class="py-2 text-gray-500">26</div>
+                                                    <div class="py-2 text-gray-500">27</div>
+                                                    <div class="py-2 text-gray-500">28</div>
+                                                    <div class="py-2 text-gray-500">29</div>
+                                                    <div class="py-2 text-gray-500">30</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">1</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">2</div>
+                                                    
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">3</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">4</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">5</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">6</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">7</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">8</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">9</div>
+                                                    
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">10</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">11</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">12</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">13</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">14</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">15</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">16</div>
+                                                    
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">17</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">18</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">19</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">20</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">21</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">22</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">23</div>
+                                                    
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">24</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">25</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">26</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">27</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">28</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">29</div>
+                                                    <div class="calendar-day py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">30</div>
+                                                </div>
+                                            </div>
+                                            <div class="text-center mt-4">
+                                                <p class="text-sm text-gray-400">Selected: <span id="selectedDate" class="text-blue-400 font-semibold">No date selected</span></p>
+                                                <p class="text-xs text-gray-500 mt-1">Session Time: 10:00 AM - 11:00 AM EST</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Payment Section -->
+                                    <div>
+                                        <h5 class="font-bold text-xl mb-4 text-gradient">Complete Booking</h5>
+                                        <div class="glass-card p-6 rounded-xl">
+                                            <div class="mb-6">
+                                                <div class="flex justify-between items-center mb-4">
+                                                    <span class="text-gray-300">1x Trading Session</span>
+                                                    <span class="font-bold text-xl">$20.00</span>
+                                                </div>
+                                                <div class="border-t border-white/10 pt-4">
+                                                    <div class="flex justify-between items-center">
+                                                        <span class="font-bold text-lg">Total</span>
+                                                        <span class="font-bold text-2xl text-green-400">$20.00</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="space-y-4 mb-6">
+                                                <div>
+                                                    <label class="block text-sm font-semibold mb-2">Full Name</label>
+                                                    <input type="text" id="customerName" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none" placeholder="Enter your full name">
+                                                </div>
+                                                <div>
+                                                    <label class="block text-sm font-semibold mb-2">Email Address</label>
+                                                    <input type="email" id="customerEmail" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none" placeholder="Enter your email">
+                                                </div>
+                                            </div>
+                                            
+                                            <button id="paymentBtn" class="w-full bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 hover-lift neon-glow disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                                💳 Pay $20 & Book Session
+                                            </button>
+                                            
+                                            <div class="mt-4 text-center">
+                                                <p class="text-xs text-gray-400">Secure payment powered by Stripe</p>
+                                                <div class="flex justify-center items-center space-x-2 mt-2">
+                                                    <span class="text-xs">💳</span>
+                                                    <span class="text-xs">🔒</span>
+                                                    <span class="text-xs text-gray-500">SSL Encrypted</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Spanish Version -->
+    <div id="spanishVersion" class="hidden">
+        <!-- Modern Hero Spanish -->
+        <section class="dark-gradient min-h-screen flex items-center pt-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-4xl mx-auto">
+                    <div class="floating mb-8">
+                        <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto neon-glow">
+                            <span class="text-white font-bold text-4xl">📊</span>
+                        </div>
+                    </div>
+                    <h2 class="text-6xl font-bold mb-6 text-gradient leading-tight">
+                        Domina el Day Trading
+                        <br>
+                        <span class="text-white">con Inteligencia en Vivo</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-12 leading-relaxed">
+                        Análisis de mercado en tiempo real, coaching experto e insights financieros premium
+                        <br>
+                        todo impulsado por tecnología de vanguardia
+                    </p>
+                    <div class="flex justify-center space-x-6 mb-12">
+                        <div class="glass-card px-6 py-3 rounded-full flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full pulse-dot"></div>
+                            <span class="font-semibold">TRANSMISIÓN EN VIVO</span>
+                        </div>
+                        <div class="glass-card px-6 py-3 rounded-full flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-green-500 rounded-full pulse-dot"></div>
+                            <span class="font-semibold">DATOS EN TIEMPO REAL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spanish News Channel -->
+        <section class="py-20 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-bold mb-4 text-gradient">Inteligencia Financiera en Español</h3>
+                    <p class="text-gray-400 text-lg">Canal premium de noticias para traders hispanos</p>
+                </div>
+                
+                <div class="max-w-3xl mx-auto">
+                    <div class="glass-card rounded-3xl overflow-hidden hover-lift neon-glow">
+                        <div class="streaming-modern h-72 flex items-center justify-center relative">
+                            <div class="text-center z-10">
+                                <div class="w-24 h-24 bg-red-600 rounded-3xl flex items-center justify-center mx-auto mb-6 neon-glow floating">
+                                    <span class="text-white font-bold text-3xl">📺</span>
+                                </div>
+                                <div class="glass-card px-6 py-3 rounded-full text-lg font-bold mb-4 flex items-center justify-center space-x-3">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full pulse-dot"></div>
+                                    <span>EN VIVO</span>
+                                </div>
+                                <h4 class="text-2xl font-bold mb-3 text-gradient">CNN en Español - Economía</h4>
+                                <p class="text-gray-300">Noticias financieras y análisis de mercado especializado</p>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-bold text-xl mb-2">Mercados Latinoamericanos</h4>
+                                    <p class="text-gray-400">Cobertura especializada para traders de habla hispana</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-3xl font-bold text-green-400">1.2K</div>
+                                    <div class="text-gray-400">espectadores</div>
+                                    <div class="flex items-center justify-end mt-2 space-x-2">
+                                        <div class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></div>
+                                        <span class="text-sm text-green-400">Activo</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spanish Trading Coaching -->
+        <section class="py-20 dark-gradient">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-bold mb-4 text-gradient">Coaching Elite de Trading</h3>
+                    <p class="text-gray-400 text-lg">Aprende de profesionales de la industria en tiempo real</p>
+                </div>
+                
+                <div class="max-w-6xl mx-auto">
+                    <div class="glass-card rounded-3xl overflow-hidden neon-glow">
+                        <div class="streaming-modern h-96 flex items-center justify-center relative">
+                            <div class="text-center z-10">
+                                <div class="w-32 h-32 bg-gradient-to-r from-green-500 to-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-6 neon-glow floating">
+                                    <span class="text-white font-bold text-5xl">🎯</span>
+                                </div>
+                                <div class="glass-card px-8 py-4 rounded-full text-xl font-bold mb-6 flex items-center justify-center space-x-3">
+                                    <div class="w-4 h-4 bg-red-500 rounded-full pulse-dot"></div>
+                                    <span>SESIÓN DE COACHING EN VIVO</span>
+                                </div>
+                                <h4 class="text-3xl font-bold mb-4 text-gradient">Masterclass Experta de Day Trading</h4>
+                                <p class="text-gray-300 text-lg mb-8">Análisis de mercado en tiempo real con estrategias profesionales</p>
+                                <div class="flex justify-center space-x-6">
+                                    <div class="glass-card px-4 py-2 rounded-full text-sm flex items-center space-x-2">
+                                        <span>📊</span>
+                                        <span>Gráficos en Vivo</span>
+                                    </div>
+                                    <div class="glass-card px-4 py-2 rounded-full text-sm flex items-center space-x-2">
+                                        <span>💡</span>
+                                        <span>Tips de Expertos</span>
+                                    </div>
+                                    <div class="glass-card px-4 py-2 rounded-full text-sm flex items-center space-x-2">
+                                        <span>🎓</span>
+                                        <span>Aprende y Gana</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-8 bg-gradient-to-r from-blue-900/20 to-purple-900/20">
+                            <div class="flex justify-between items-center mb-8">
+                                <div>
+                                    <h4 class="font-bold text-2xl mb-2">Enfoque de Hoy: Oportunidades en Mercado de Futuros</h4>
+                                    <p class="text-gray-400 text-lg">Únete a nuestro trader experto para análisis en vivo y desarrollo de estrategias</p>
+                                    <div class="flex items-center space-x-4 mt-4">
+                                        <div class="glass-card px-4 py-2 rounded-full">
+                                            <span class="text-green-400 font-bold text-xl">$20</span>
+                                            <span class="text-gray-300 text-sm ml-1">por sesión</span>
+                                        </div>
+                                        <div class="glass-card px-4 py-2 rounded-full">
+                                            <span class="text-blue-400 font-semibold">⏰ 11:30 AM - 12:30 PM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-4xl font-bold text-green-400">2.1K</div>
+                                    <div class="text-gray-400">viendo ahora</div>
+                                    <div class="flex items-center justify-end mt-2 space-x-2">
+                                        <div class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></div>
+                                        <span class="text-sm text-green-400">Activo</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Spanish Booking Section -->
+                            <div class="border-t border-white/10 pt-8">
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                    <!-- Calendar Spanish -->
+                                    <div>
+                                        <h5 class="font-bold text-xl mb-4 text-gradient">Reserva tu Sesión</h5>
+                                        <div class="glass-card p-6 rounded-xl">
+                                            <div class="mb-4">
+                                                <h6 class="font-semibold mb-3">Seleccionar Fecha</h6>
+                                                <div class="grid grid-cols-7 gap-2 text-center text-sm">
+                                                    <div class="text-gray-400 font-semibold py-2">Dom</div>
+                                                    <div class="text-gray-400 font-semibold py-2">Lun</div>
+                                                    <div class="text-gray-400 font-semibold py-2">Mar</div>
+                                                    <div class="text-gray-400 font-semibold py-2">Mié</div>
+                                                    <div class="text-gray-400 font-semibold py-2">Jue</div>
+                                                    <div class="text-gray-400 font-semibold py-2">Vie</div>
+                                                    <div class="text-gray-400 font-semibold py-2">Sáb</div>
+                                                    
+                                                    <div class="py-2 text-gray-500">26</div>
+                                                    <div class="py-2 text-gray-500">27</div>
+                                                    <div class="py-2 text-gray-500">28</div>
+                                                    <div class="py-2 text-gray-500">29</div>
+                                                    <div class="py-2 text-gray-500">30</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">1</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">2</div>
+                                                    
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">3</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">4</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">5</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">6</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">7</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">8</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">9</div>
+                                                    
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">10</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">11</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">12</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">13</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">14</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">15</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">16</div>
+                                                    
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">17</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">18</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">19</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">20</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">21</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">22</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">23</div>
+                                                    
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">24</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">25</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">26</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">27</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">28</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">29</div>
+                                                    <div class="calendar-day-es py-2 px-3 rounded-lg hover:bg-blue-600 cursor-pointer transition-colors">30</div>
+                                                </div>
+                                            </div>
+                                            <div class="text-center mt-4">
+                                                <p class="text-sm text-gray-400">Seleccionado: <span id="selectedDateEs" class="text-blue-400 font-semibold">Ninguna fecha seleccionada</span></p>
+                                                <p class="text-xs text-gray-500 mt-1">Horario de Sesión: 11:30 AM - 12:30 PM EST</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Payment Section Spanish -->
+                                    <div>
+                                        <h5 class="font-bold text-xl mb-4 text-gradient">Completar Reserva</h5>
+                                        <div class="glass-card p-6 rounded-xl">
+                                            <div class="mb-6">
+                                                <div class="flex justify-between items-center mb-4">
+                                                    <span class="text-gray-300">1x Sesión de Trading</span>
+                                                    <span class="font-bold text-xl">$20.00</span>
+                                                </div>
+                                                <div class="border-t border-white/10 pt-4">
+                                                    <div class="flex justify-between items-center">
+                                                        <span class="font-bold text-lg">Total</span>
+                                                        <span class="font-bold text-2xl text-green-400">$20.00</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="space-y-4 mb-6">
+                                                <div>
+                                                    <label class="block text-sm font-semibold mb-2">Nombre Completo</label>
+                                                    <input type="text" id="customerNameEs" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none" placeholder="Ingresa tu nombre completo">
+                                                </div>
+                                                <div>
+                                                    <label class="block text-sm font-semibold mb-2">Correo Electrónico</label>
+                                                    <input type="email" id="customerEmailEs" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none" placeholder="Ingresa tu correo electrónico">
+                                                </div>
+                                            </div>
+                                            
+                                            <button id="paymentBtnEs" class="w-full bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 hover-lift neon-glow disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                                💳 Pagar $20 y Reservar Sesión
+                                            </button>
+                                            
+                                            <div class="mt-4 text-center">
+                                                <p class="text-xs text-gray-400">Pago seguro con Stripe</p>
+                                                <div class="flex justify-center items-center space-x-2 mt-2">
+                                                    <span class="text-xs">💳</span>
+                                                    <span class="text-xs">🔒</span>
+                                                    <span class="text-xs text-gray-500">Encriptado SSL</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Back to English Section -->
+        <section class="py-12 bg-gray-800">
+            <div class="container mx-auto px-6 text-center">
+                <button id="englishBtn" class="glass-card hover:bg-white/10 text-white px-8 py-4 rounded-xl font-medium transition-all duration-300 flex items-center space-x-3 mx-auto hover-lift">
+                    <img src="https://flagcdn.com/w40/us.png" alt="US Flag" class="w-6 h-4 object-cover rounded-sm" onerror="this.src=''; this.innerHTML='🇺🇸'; this.style.display='inline';">
+                    <span>Back to English</span>
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Modern Footer -->
+    <footer class="bg-black/50 backdrop-blur-lg border-t border-white/10">
+        <div class="container mx-auto px-6 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="relative">
+                            <img src="https://i.postimg.cc/zyB56vss/DFT-Logo.png" alt="Day Futures Trader Logo" class="w-12 h-12 neon-glow object-contain" onerror="this.src=''; this.alt='Logo failed to load'; this.style.display='none';">
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gradient">Day Futures Trader</h4>
+                            <p class="text-xs text-gray-400">Professional Trading Platform</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">Your premier destination for live trading education and cutting-edge market analysis.</p>
+                </div>
+                <div>
+                    <h5 class="font-bold text-lg mb-6 text-gradient">Premium Features</h5>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                            <span>Live HD Streaming</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span>Expert Coaching</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
+                            <span>Real-time Analysis</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                            <span>Bilingual Support</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-lg mb-6 text-gradient">Important Notice</h5>
+                    <div class="glass-card p-4 rounded-xl">
+                        <p class="text-gray-400 text-sm leading-relaxed">This is a modern demo website. All streaming content is for demonstration purposes. Trading involves significant risk and may not be suitable for all investors.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-12 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 Day Futures Trader. Modern demo platform for educational purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language switching functionality
+        const spanishBtn = document.getElementById('spanishBtn');
+        const englishBtn = document.getElementById('englishBtn');
+        const englishVersion = document.getElementById('englishVersion');
+        const spanishVersion = document.getElementById('spanishVersion');
+
+        spanishBtn.addEventListener('click', function() {
+            englishVersion.classList.add('hidden');
+            spanishVersion.classList.remove('hidden');
+            document.documentElement.lang = 'es';
+            document.title = 'Day Futures Trader - Español';
+        });
+
+        englishBtn.addEventListener('click', function() {
+            spanishVersion.classList.add('hidden');
+            englishVersion.classList.remove('hidden');
+            document.documentElement.lang = 'en';
+            document.title = 'Day Futures Trader';
+        });
+
+        // Enhanced viewer count simulation with more realistic numbers
+        function updateViewerCounts() {
+            const viewerElements = document.querySelectorAll('.text-green-400');
+            viewerElements.forEach(element => {
+                const text = element.textContent;
+                if (text.includes('K') || text.includes('viewers') || text.includes('espectadores')) {
+                    let currentCount;
+                    if (text.includes('K')) {
+                        currentCount = parseFloat(text) * 1000;
+                    } else {
+                        currentCount = parseInt(text);
+                    }
+                    
+                    const change = Math.floor(Math.random() * 200) - 100; // Random change between -100 and +100
+                    const newCount = Math.max(500, currentCount + change); // Minimum 500 viewers
+                    
+                    if (newCount >= 1000) {
+                        element.textContent = (newCount / 1000).toFixed(1) + 'K';
+                    } else if (text.includes('viewers')) {
+                        element.textContent = newCount + ' viewers';
+                    } else if (text.includes('espectadores')) {
+                        element.textContent = newCount + ' espectadores';
+                    } else {
+                        element.textContent = (newCount / 1000).toFixed(1) + 'K';
+                    }
+                }
+            });
+        }
+
+        // Update ticker prices with realistic market movements
+        function updateTickerPrices() {
+            const tickerItems = document.querySelectorAll('.ticker-item');
+            tickerItems.forEach(item => {
+                const priceElement = item.querySelector('.text-white');
+                const changeElement = item.querySelector('.text-green-400, .text-red-400');
+                
+                if (priceElement && changeElement) {
+                    const currentPrice = parseFloat(priceElement.textContent.replace(/[$,]/g, ''));
+                    const changePercent = (Math.random() - 0.5) * 0.02; // Random change between -1% and +1%
+                    const newPrice = currentPrice * (1 + changePercent);
+                    const priceChange = newPrice - currentPrice;
+                    
+                    // Update price
+                    if (currentPrice >= 1000) {
+                        priceElement.textContent = '$' + newPrice.toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 0});
+                    } else {
+                        priceElement.textContent = '$' + newPrice.toFixed(2);
+                    }
+                    
+                    // Update change and color
+                    const changePercDisplay = (changePercent * 100).toFixed(2);
+                    const changeAmtDisplay = priceChange >= 0 ? '+' + priceChange.toFixed(2) : priceChange.toFixed(2);
+                    
+                    if (priceChange >= 0) {
+                        changeElement.className = 'text-green-400 text-sm';
+                        changeElement.textContent = `${changeAmtDisplay} (+${changePercDisplay}%)`;
+                    } else {
+                        changeElement.className = 'text-red-400 text-sm';
+                        changeElement.textContent = `${changeAmtDisplay} (${changePercDisplay}%)`;
+                    }
+                }
+            });
+        }
+
+        // Update viewer counts every 8 seconds for more dynamic feel
+        setInterval(updateViewerCounts, 8000);
+        
+        // Update ticker prices every 5 seconds
+        setInterval(updateTickerPrices, 5000);
+
+        // Add interactive hover effects for streaming cards
+        const streamingCards = document.querySelectorAll('.streaming-modern');
+        streamingCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Smooth scroll for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Booking functionality for English version
+        let selectedDate = null;
+        const calendarDays = document.querySelectorAll('.calendar-day');
+        const selectedDateSpan = document.getElementById('selectedDate');
+        const paymentBtn = document.getElementById('paymentBtn');
+        const customerName = document.getElementById('customerName');
+        const customerEmail = document.getElementById('customerEmail');
+
+        calendarDays.forEach(day => {
+            day.addEventListener('click', function() {
+                // Remove previous selection
+                calendarDays.forEach(d => d.classList.remove('bg-blue-600'));
+                
+                // Add selection to clicked day
+                this.classList.add('bg-blue-600');
+                selectedDate = this.textContent;
+                selectedDateSpan.textContent = `December ${selectedDate}, 2024`;
+                
+                // Check if form can be enabled
+                checkFormCompletion();
+            });
+        });
+
+        function checkFormCompletion() {
+            const nameValue = customerName.value.trim();
+            const emailValue = customerEmail.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (selectedDate && nameValue && emailValue && emailRegex.test(emailValue)) {
+                paymentBtn.disabled = false;
+            } else {
+                paymentBtn.disabled = true;
+            }
+        }
+
+        customerName.addEventListener('input', checkFormCompletion);
+        customerEmail.addEventListener('input', checkFormCompletion);
+
+        paymentBtn.addEventListener('click', function() {
+            if (!paymentBtn.disabled) {
+                // Simulate payment process
+                paymentBtn.innerHTML = '⏳ Processing Payment...';
+                paymentBtn.disabled = true;
+                
+                setTimeout(() => {
+                    alert(`Booking Confirmed!\n\nName: ${customerName.value}\nEmail: ${customerEmail.value}\nDate: December ${selectedDate}, 2024\nTime: 10:00 AM - 11:00 AM EST\nAmount: $20.00\n\nYou will receive a confirmation email shortly with the session link.`);
+                    
+                    // Reset form
+                    paymentBtn.innerHTML = '✅ Session Booked!';
+                    paymentBtn.classList.remove('from-green-500', 'to-blue-600');
+                    paymentBtn.classList.add('from-green-600', 'to-green-700');
+                    
+                    setTimeout(() => {
+                        paymentBtn.innerHTML = '💳 Pay $20 & Book Session';
+                        paymentBtn.classList.remove('from-green-600', 'to-green-700');
+                        paymentBtn.classList.add('from-green-500', 'to-blue-600');
+                        paymentBtn.disabled = false;
+                        customerName.value = '';
+                        customerEmail.value = '';
+                        selectedDate = null;
+                        selectedDateSpan.textContent = 'No date selected';
+                        calendarDays.forEach(d => d.classList.remove('bg-blue-600'));
+                        checkFormCompletion();
+                    }, 3000);
+                }, 2000);
+            }
+        });
+
+
+
+        // Spanish version booking functionality
+        let selectedDateEs = null;
+        const calendarDaysEs = document.querySelectorAll('.calendar-day-es');
+        const selectedDateSpanEs = document.getElementById('selectedDateEs');
+        const paymentBtnEs = document.getElementById('paymentBtnEs');
+        const customerNameEs = document.getElementById('customerNameEs');
+        const customerEmailEs = document.getElementById('customerEmailEs');
+
+        calendarDaysEs.forEach(day => {
+            day.addEventListener('click', function() {
+                // Remove previous selection
+                calendarDaysEs.forEach(d => d.classList.remove('bg-blue-600'));
+                
+                // Add selection to clicked day
+                this.classList.add('bg-blue-600');
+                selectedDateEs = this.textContent;
+                selectedDateSpanEs.textContent = `${selectedDateEs} de Diciembre, 2024`;
+                
+                // Check if form can be enabled
+                checkFormCompletionEs();
+            });
+        });
+
+        function checkFormCompletionEs() {
+            const nameValue = customerNameEs.value.trim();
+            const emailValue = customerEmailEs.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (selectedDateEs && nameValue && emailValue && emailRegex.test(emailValue)) {
+                paymentBtnEs.disabled = false;
+            } else {
+                paymentBtnEs.disabled = true;
+            }
+        }
+
+        customerNameEs.addEventListener('input', checkFormCompletionEs);
+        customerEmailEs.addEventListener('input', checkFormCompletionEs);
+
+        paymentBtnEs.addEventListener('click', function() {
+            if (!paymentBtnEs.disabled) {
+                // Simulate payment process
+                paymentBtnEs.innerHTML = '⏳ Procesando Pago...';
+                paymentBtnEs.disabled = true;
+                
+                setTimeout(() => {
+                    alert(`¡Reserva Confirmada!\n\nNombre: ${customerNameEs.value}\nCorreo: ${customerEmailEs.value}\nFecha: ${selectedDateEs} de Diciembre, 2024\nHorario: 11:30 AM - 12:30 PM EST\nMonto: $20.00\n\nRecibirás un correo de confirmación con el enlace de la sesión.`);
+                    
+                    // Reset form
+                    paymentBtnEs.innerHTML = '✅ ¡Sesión Reservada!';
+                    paymentBtnEs.classList.remove('from-green-500', 'to-blue-600');
+                    paymentBtnEs.classList.add('from-green-600', 'to-green-700');
+                    
+                    setTimeout(() => {
+                        paymentBtnEs.innerHTML = '💳 Pagar $20 y Reservar Sesión';
+                        paymentBtnEs.classList.remove('from-green-600', 'to-green-700');
+                        paymentBtnEs.classList.add('from-green-500', 'to-blue-600');
+                        paymentBtnEs.disabled = false;
+                        customerNameEs.value = '';
+                        customerEmailEs.value = '';
+                        selectedDateEs = null;
+                        selectedDateSpanEs.textContent = 'Ninguna fecha seleccionada';
+                        calendarDaysEs.forEach(d => d.classList.remove('bg-blue-600'));
+                        checkFormCompletionEs();
+                    }, 3000);
+                }, 2000);
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97b8de3ac07d43bc',t:'MTc1NzI3NjAyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
